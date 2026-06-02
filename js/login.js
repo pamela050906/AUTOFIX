@@ -36,13 +36,34 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      // Simular inicio de sesión
+      // Credenciales de administrador
+      const ADMIN_EMAIL = 'admin@autofix.com';
+      const ADMIN_PASSWORD = 'admin123';
+
+      // Verificar si es administrador
+      if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+        // Establecer usuario como autenticado y como administrador
+        if (typeof AuthManager !== 'undefined') {
+          AuthManager.setAuthenticated(true);
+          AuthManager.setAdmin(true);
+          localStorage.setItem('userEmail', email);
+          localStorage.setItem('userRole', 'admin');
+        }
+        
+        alert('¡Bienvenido Administrador!');
+        window.location.href = 'admin.html';
+        return;
+      }
+
+      // Simular inicio de sesión para usuarios normales
       console.log('Iniciando sesión...', { email, remember });
       
       // Establecer usuario como autenticado
       if (typeof AuthManager !== 'undefined') {
         AuthManager.setAuthenticated(true);
+        AuthManager.setAdmin(false);
         localStorage.setItem('userEmail', email);
+        localStorage.setItem('userRole', 'user');
       }
       
       // Mostrar mensaje de éxito y redirigir

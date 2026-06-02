@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const quantity = parseInt(quantityInput.value) || 1;
       const product = {
         id: 3,
-        name: "Kit Distribucion Gm Aveo 1.6 C/bomba Agua 2008 - 2018",
+        name: "Kit Distribución Gm Aveo 1.6 C/bomba Agua 2008 - 2018",
         image: "https://http2.mlstatic.com/D_NQ_NP_659555-MLM71643202195_092023-O-kit-distribucion-gm-aveo-16-cbomba-agua-2008-2018.webp",
         price: 650
       };

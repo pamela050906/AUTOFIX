@@ -61,13 +61,15 @@ document.addEventListener('DOMContentLoaded', () => {
       const lastName = document.getElementById('lastName').value;
       const email = document.getElementById('email').value;
       const phone = document.getElementById('phone').value;
+      const role = document.getElementById('role').value;
+      const mode = document.getElementById('mode').value;
       const password = document.getElementById('password').value;
       const confirmPassword = document.getElementById('confirmPassword').value;
       const terms = document.querySelector('input[name="terms"]').checked;
       const newsletter = document.querySelector('input[name="newsletter"]').checked;
 
       // Validación básica
-      if (!firstName || !lastName || !email || !phone || !password || !confirmPassword) {
+      if (!firstName || !lastName || !email || !phone || !role || !mode || !password || !confirmPassword) {
         alert('Por favor, completa todos los campos obligatorios');
         return;
       }
@@ -93,6 +95,8 @@ document.addEventListener('DOMContentLoaded', () => {
         lastName, 
         email, 
         phone, 
+        role,
+        mode,
         newsletter 
       });
       
@@ -100,11 +104,23 @@ document.addEventListener('DOMContentLoaded', () => {
       if (typeof AuthManager !== 'undefined') {
         AuthManager.setAuthenticated(true);
         localStorage.setItem('userEmail', email);
+        localStorage.setItem('userRole', role);
+        localStorage.setItem('userMode', mode);
+        // Si el rol es admin, también establecerlo como admin en AuthManager
+        if (role === 'admin') {
+          AuthManager.setAdmin(true);
+        } else {
+          AuthManager.setAdmin(false);
+        }
       }
       
-      // Mostrar mensaje de éxito y redirigir
+      // Mostrar mensaje de éxito y redirigir según el rol
       alert('¡Cuenta creada exitosamente! Redirigiendo...');
-      window.location.href = 'cuenta.html';
+      if (role === 'admin') {
+        window.location.href = 'admin.html';
+      } else {
+        window.location.href = 'cuenta.html';
+      }
     });
   }
 

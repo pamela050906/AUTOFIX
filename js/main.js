@@ -142,7 +142,7 @@ const productsDatabase = [
     name: "Kit de Afinación con Cambio de Aceite AC Delco para Tornado Van 1.5L",
     image: "https://refaccionariamario.info/135194-tm_large_default/kit-de-afinacion-con-cambio-de-aceite-ac-delco-para-tornado-van-15l.jpg",
     category: "Kit",
-    keywords: ["kit", "afinación", "aceite", "ac delco", "tornado", "van"],
+    keywords: ["kit", "afinación", "aceite", "ac delco", "tornado", "van", "afinacion"],
     vehicle: { año: "2022-2024", marca: "AC Delco", modelo: "Tornado Van" },
     autoparte: "kit afinación"
   },
@@ -157,7 +157,7 @@ const productsDatabase = [
   },
   {
     id: 3,
-    name: "Kit Distribucion Gm Aveo 1.6 C/bomba Agua 2008 - 2018",
+    name: "Kit Distribución Gm Aveo 1.6 C/bomba Agua 2008 - 2018",
     image: "https://http2.mlstatic.com/D_NQ_NP_659555-MLM71643202195_092023-O-kit-distribucion-gm-aveo-16-cbomba-agua-2008-2018.webp",
     category: "Kit",
     keywords: ["kit", "distribución", "gm", "aveo", "bomba", "agua", "distribucion"],
@@ -175,7 +175,7 @@ const productsDatabase = [
   },
   {
     id: 5,
-    name: "Balatas de Ceramica Duralast D1282",
+    name: "Balatas de Cerámica Duralast D1282",
     image: "https://contentinfo.autozone.com/znetcs/product-info/es/MX/epa/D1282/image/8/",
     category: "Frenos",
     keywords: ["pastillas", "freno", "delanteras", "cerámicas", "frenos", "duralast", "d1282"],
@@ -184,10 +184,10 @@ const productsDatabase = [
   },
   {
     id: 6,
-    name: "Bateria AGM Duralast Platinum 24F-AGM",
+    name: "Batería AGM Duralast Platinum 24F-AGM",
     image: "https://contentinfo.autozone.com/znetcs/product-info/es/MX/jcm/24F-AGM/image/8/",
     category: "Eléctrico",
-    keywords: ["batería", "12v", "60ah", "libre", "mantenimiento", "eléctrico", "duralast", "platinum", "24f-agm"],
+    keywords: ["batería", "12v", "60ah", "libre", "mantenimiento", "eléctrico", "duralast", "platinum", "24f-agm", "bateria"],
     vehicle: { año: "2022", marca: "Nissan", modelo: "Sentra" },
     autoparte: "batería"
   },
@@ -196,7 +196,7 @@ const productsDatabase = [
     name: "Amortiguador Trasero Original",
     image: "https://via.placeholder.com/300x200/E5E5E5/999999?text=AMORTIGUADOR",
     category: "Suspensión",
-    keywords: ["amortiguador", "trasero", "original", "suspensión"],
+    keywords: ["amortiguador", "trasero", "original", "suspensión", "suspension"],
     vehicle: { año: "2018", marca: "Volkswagen", modelo: "Jetta" },
     autoparte: "amortiguador"
   },
@@ -205,7 +205,7 @@ const productsDatabase = [
     name: "Bujía Iridium Premium 4 Pzas",
     image: "https://via.placeholder.com/300x200/E5E5E5/999999?text=BUJIA",
     category: "Motor",
-    keywords: ["bujía", "iridium", "premium", "motor", "encendido"],
+    keywords: ["bujía", "iridium", "premium", "motor", "encendido", "bujia"],
     vehicle: { año: "2020", marca: "Toyota", modelo: "Camry" },
     autoparte: "bujía"
   },
@@ -810,16 +810,27 @@ const AuthManager = {
     return localStorage.getItem('isAuthenticated') === 'true';
   },
 
+  // Verificar si el usuario es administrador
+  isAdmin: () => {
+    return localStorage.getItem('userRole') === 'admin';
+  },
+
   // Establecer usuario como autenticado
   setAuthenticated: (value) => {
     localStorage.setItem('isAuthenticated', value ? 'true' : 'false');
     updateAuthUI();
   },
 
+  // Establecer rol de administrador
+  setAdmin: (value) => {
+    localStorage.setItem('userRole', value ? 'admin' : 'user');
+  },
+
   // Cerrar sesión
   logout: () => {
     localStorage.removeItem('isAuthenticated');
     localStorage.removeItem('userEmail');
+    localStorage.removeItem('userRole');
     updateAuthUI();
   }
 };

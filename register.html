@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -71,7 +71,7 @@
                   type="text" 
                   id="lastName" 
                   name="lastName" 
-                  placeholder="Pérez García" 
+                  placeholder="Pérea García" 
                   required 
                 />
               </div>
@@ -104,6 +104,40 @@
                 required 
               />
             </div>
+          </div>
+
+          <div class="form-group">
+            <label for="role">Tipo de Cuenta</label>
+            <div class="input-wrapper">
+              <i class="fas fa-user-tag input-icon"></i>
+              <select 
+                id="role" 
+                name="role" 
+                required
+              >
+                <option value="">Selecciona un rol</option>
+                <option value="cliente">Cliente</option>
+                <option value="admin">Administrador</option>
+              </select>
+            </div>
+            <small class="form-hint">Selecciona el tipo de cuenta que mejor se adapte a ti</small>
+          </div>
+
+          <div class="form-group">
+            <label for="mode">Modo</label>
+            <div class="input-wrapper">
+              <i class="fas fa-cog input-icon"></i>
+              <select 
+                id="mode" 
+                name="mode" 
+                required
+              >
+                <option value="">Selecciona un modo</option>
+                <option value="insertar">Insertar</option>
+                <option value="consultar">Consultar</option>
+              </select>
+            </div>
+            <small class="form-hint">Selecciona el modo de operación</small>
           </div>
 
           <div class="form-group">

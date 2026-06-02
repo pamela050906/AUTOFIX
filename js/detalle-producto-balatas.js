@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const quantity = parseInt(quantityInput.value) || 1;
       const product = {
         id: 5,
-        name: "Balatas de Ceramica Duralast D1282",
+        name: "Balatas de Cerámica Duralast D1282",
         image: "https://contentinfo.autozone.com/znetcs/product-info/es/MX/epa/D1282/image/8/",
         price: 950
       };

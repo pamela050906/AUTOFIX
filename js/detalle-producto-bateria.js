@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const quantity = parseInt(quantityInput.value) || 1;
       const product = {
         id: 6,
-        name: "Bateria AGM Duralast Platinum 24F-AGM",
+        name: "Batería AGM Duralast Platinum 24F-AGM",
         image: "https://contentinfo.autozone.com/znetcs/product-info/es/MX/jcm/24F-AGM/image/8/",
         price: 1100
       };

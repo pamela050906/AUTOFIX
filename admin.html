@@ -1,0 +1,176 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Administrador | AUTOFIX</title>
+  <link rel="stylesheet" href="CSS/index.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="main-header">
+    <div class="header-container">
+      <!-- Logo -->
+      <div class="header-logo">
+        <a href="index.html">
+          <img src="img/Autofix.png" alt="AUTOFIX Logo" />
+        </a>
+      </div>
+
+      <!-- Barra de Búsqueda -->
+      <div class="header-search">
+        <input type="text" placeholder="Buscar refacciones..." class="search-input" />
+        <button class="search-btn">BUSCAR</button>
+      </div>
+
+      <!-- Acciones de Usuario -->
+      <div class="header-actions">
+        <a href="productos.html" class="action-link">TODOS LOS PRODUCTOS</a>
+        <a href="admin.html" class="action-link active">PANEL ADMIN</a>
+        <a href="index.html" class="action-link" id="logoutLink">
+          <i class="fas fa-sign-out-alt"></i> CERRAR SESIÓN
+        </a>
+        <a href="carrito.html" class="cart-icon">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-badge">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECCIÓN Principal: Panel de Administrador -->
+  <section class="admin-section">
+    <div class="admin-container">
+      <div class="admin-header">
+        <h1 class="admin-title">
+          <i class="fas fa-user-shield"></i>
+          Panel de Administrador
+        </h1>
+        <p class="admin-subtitle">Gestiona tu tienda AUTOFIX</p>
+      </div>
+
+      <!-- Estadísticas Rápidas -->
+      <div class="admin-stats">
+        <div class="stat-card">
+          <div class="stat-icon sales">
+            <i class="fas fa-dollar-sign"></i>
+          </div>
+          <div class="stat-info">
+            <h3 class="stat-value" id="totalSales">$0.00</h3>
+            <p class="stat-label">Ventas Totales</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon orders">
+            <i class="fas fa-shopping-bag"></i>
+          </div>
+          <div class="stat-info">
+            <h3 class="stat-value" id="totalOrders">0</h3>
+            <p class="stat-label">Pedidos Totales</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon customers">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="stat-info">
+            <h3 class="stat-value" id="totalCustomers">0</h3>
+            <p class="stat-label">Clientes</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon pending">
+            <i class="fas fa-clock"></i>
+          </div>
+          <div class="stat-info">
+            <h3 class="stat-value" id="pendingOrders">0</h3>
+            <p class="stat-label">Pedidos Pendientes</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs de Administración -->
+      <div class="admin-tabs">
+        <button class="admin-tab-btn active" data-tab="orders">
+          <i class="fas fa-shopping-bag"></i>
+          Pedidos
+        </button>
+        <button class="admin-tab-btn" data-tab="customers">
+          <i class="fas fa-users"></i>
+          Clientes
+        </button>
+        <button class="admin-tab-btn" data-tab="analytics">
+          <i class="fas fa-chart-line"></i>
+          Análisis
+        </button>
+      </div>
+
+      <!-- Contenido de Tabs -->
+      <div class="admin-content">
+        <!-- Tab: Pedidos -->
+        <div class="admin-tab-content active" id="orders-tab">
+          <div class="admin-tab-header">
+            <h2>Gestión de Pedidos</h2>
+            <div class="admin-filters">
+              <select id="orderStatusFilter" class="admin-filter">
+                <option value="all">Todos los estados</option>
+                <option value="processing">Procesando</option>
+                <option value="shipping">En Tránsito</option>
+                <option value="delivered">Entregado</option>
+              </select>
+            </div>
+          </div>
+          <div class="admin-orders-list" id="adminOrdersList">
+            <!-- Los pedidos se cargarán dinámicamente -->
+          </div>
+        </div>
+
+        <!-- Tab: Clientes -->
+        <div class="admin-tab-content" id="customers-tab">
+          <div class="admin-tab-header">
+            <h2>Clientes Registrados</h2>
+          </div>
+          <div class="admin-customers-list" id="adminCustomersList">
+            <!-- Los clientes se cargarán dinámicamente -->
+          </div>
+        </div>
+
+        <!-- Tab: Análisis -->
+        <div class="admin-tab-content" id="analytics-tab">
+          <div class="admin-tab-header">
+            <h2>Análisis de Ventas</h2>
+          </div>
+          <div class="admin-analytics">
+            <div class="analytics-card">
+              <h3>Ventas por Método de Pago</h3>
+              <div class="analytics-chart" id="paymentMethodChart">
+                <!-- Gráfico se generará dinámicamente -->
+              </div>
+            </div>
+            <div class="analytics-card">
+              <h3>Pedidos por Estado</h3>
+              <div class="analytics-chart" id="orderStatusChart">
+                <!-- Gráfico se generará dinámicamente -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <p>&copy; 2025 AUTOFIX. Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
+
